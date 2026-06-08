@@ -1,0 +1,28 @@
+name: Integracion Continua - App Movil
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-movil:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 1. Descargar el codigo del repositorio
+        uses: actions/checkout@v4
+
+      - name: 2. Instalar una version reciente de NodeJS
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: 3. Instalar las dependencias mediante npm install
+        run: npm install
+
+      - name: 4. Ejecutar los tests de la app
+        run: npm test --if-present
+
+      - name: 5. Compilar la aplicacion movil
+        run: npm run build --if-present
