@@ -5,6 +5,11 @@ on:
     branches:
       - main
 
+# Esto le dice a GitHub que ejecute todos los comandos dentro de la subcarpeta
+defaults:
+  run:
+    working-directory: ./aplicacionmovil
+
 jobs:
   build-movil:
     runs-on: ubuntu-latest
