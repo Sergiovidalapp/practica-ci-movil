@@ -28,7 +28,7 @@ jobs:
         run: flutter pub get
 
       - name: 5. Ejecutar los tests del proyecto
-        run: flutter test --no-pub --if-present
+        run: flutter test
 
-      - name: 6. Compilar la aplicacion para Web/Android
-        run: flutter build web --if-present
+      - name: 6. Compilar la aplicacion movil
+        run: flutter build bundle
